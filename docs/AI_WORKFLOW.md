@@ -28,11 +28,13 @@ No Copilot, Cursor, Claude, or other AI coding tools have been used in this work
 
 ## How correctness and reliability were checked
 
-- GitHub Actions ran the backend against PostgreSQL 16. Alembic migration and demo seeding succeeded, and all four API tests passed.
-- The passing API tests covered document persistence/reopening, owner/editor/viewer permissions, denial of unshared access, missing demo identity, and UTF-8 text import.
-- The frontend CI workflow completed npm install, TypeScript checking, and the Next.js production build successfully. npm reported zero vulnerabilities.
+- GitHub Actions ran the backend against PostgreSQL 16. Alembic migration and demo seeding succeeded, and all five API tests passed.
+- The passing API tests cover document persistence/reopening, owner/editor/viewer permissions, denial of unshared access, missing demo identity, UTF-8 text import, owner-only share management, and revocation behaviour.
+- The frontend CI workflow completed npm install, TypeScript checking, and the Next.js production build successfully.
+- Latest green runs for commit 09fa619:
+  - Backend: https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043674867
+  - Frontend: https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043674900
 - The backend test run emitted one non-failing Starlette deprecation warning about the httpx-based TestClient. It did not affect the successful test result.
-- The latest backend and frontend CI runs both passed: https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316759 and https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316857.
 - A live Vercel deployment has not been completed. Project creation was blocked because the Vercel team has no GitHub Login Connection for this repository. No deployment URL or live verification is claimed.
 - Manual browser refresh, rich-text formatting, share/revoke, and mobile layout checks remain pending.
 
