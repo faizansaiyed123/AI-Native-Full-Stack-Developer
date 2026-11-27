@@ -25,12 +25,12 @@ No Copilot, Cursor, Claude, or other AI coding tools have been used in this work
 - The implementation deliberately uses a seeded-user header for this assessment instead of pretending that a mock identity mechanism is production authentication. A real identity provider is explicitly documented as required before production use.
 - Real-time collaboration infrastructure and unrelated platform features were left out to protect the core document, persistence, import, and sharing flows.
 
-## How correctness and reliability are being checked
+## How correctness and reliability were checked
 
-- API tests use an isolated in-memory SQLite database, while the application and migration target PostgreSQL.
-- Tests cover saving and reopening rich-text JSON, owner/editor/viewer permissions, denial of unshared access, missing demo identity, and UTF-8 text import.
-- GitHub Actions is configured to apply migrations, seed a PostgreSQL service, and run the backend test suite on pushes and pull requests to main.
-- Execution status: the test suite and frontend typecheck/build have not yet been executed in a local or CI environment available during this implementation session. No passing result is claimed.
+- GitHub Actions ran the backend against PostgreSQL 16. Alembic migration, demo seeding, and all four API tests completed successfully.
+- The passing test run covered document persistence/reopening, owner/editor/viewer permissions, denial of unshared access, missing demo identity, and UTF-8 text import.
+- The backend test run emitted one non-failing Starlette deprecation warning about the httpx-based TestClient. It did not affect the successful test result.
+- A frontend CI workflow has been added to run TypeScript checks and a production build. Its current result is not yet confirmed.
 - Manual browser refresh, rich-text formatting, share/revoke, mobile layout, and deployment checks remain pending.
 
 Only checks that are actually executed will be marked complete.
