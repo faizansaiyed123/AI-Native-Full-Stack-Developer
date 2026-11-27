@@ -82,11 +82,13 @@ Rich text is stored as structured Tiptap JSON in PostgreSQL's JSON column, not a
 
 ## Tests and CI
 
-From the backend directory, run pytest. The API tests cover document persistence/reopening, owner/editor/viewer permissions, inaccessible documents, missing demo identity, and text-file import.
+From the backend directory, run pytest. The API tests cover document persistence/reopening, owner/editor/viewer permissions, inaccessible documents, missing demo identity, UTF-8 text import, owner-only share management, and revocation.
 
-Both CI workflows passed on the latest verified main commit:
-- Backend CI: PostgreSQL 16 migration and demo seed succeeded; 4 API tests passed. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316759)
-- Frontend CI: npm install, TypeScript check, and Next.js production build succeeded; npm audit reported zero vulnerabilities. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316857)
+Both CI workflows passed on the latest verified application commit (09fa619):
+- Backend CI: PostgreSQL 16 migration and demo seeding succeeded; 5 API tests passed. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043674867)
+- Frontend CI: npm install, TypeScript check, and Next.js production build succeeded. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043674900)
+
+The backend run reported one non-failing Starlette deprecation warning from the httpx-based TestClient.
 
 ## Project notes
 
