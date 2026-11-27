@@ -84,7 +84,7 @@ Rich text is stored as structured Tiptap JSON in PostgreSQL's JSON column, not a
 
 From the backend directory, run pytest. The API tests use an isolated in-memory SQLite database. They cover document persistence/reopening, owner/editor/viewer permissions, inaccessible documents, missing demo identity, and text-file import.
 
-GitHub Actions is configured to apply migrations, seed a PostgreSQL service, and run the backend tests on pushes and pull requests to main.
+GitHub Actions runs PostgreSQL-backed API tests and is configured to type-check and build the frontend on pushes and pull requests to main. The backend test suite has passed in CI (4 tests); the frontend workflow is being verified.
 
 ## Project notes
 
