@@ -82,9 +82,11 @@ Rich text is stored as structured Tiptap JSON in PostgreSQL's JSON column, not a
 
 ## Tests and CI
 
-From the backend directory, run pytest. The API tests use an isolated in-memory SQLite database. They cover document persistence/reopening, owner/editor/viewer permissions, inaccessible documents, missing demo identity, and text-file import.
+From the backend directory, run pytest. The API tests cover document persistence/reopening, owner/editor/viewer permissions, inaccessible documents, missing demo identity, and text-file import.
 
-GitHub Actions runs PostgreSQL-backed API tests and is configured to type-check and build the frontend on pushes and pull requests to main. The backend test suite has passed in CI (4 tests); the frontend workflow is being verified.
+Both CI workflows passed on the latest verified main commit:
+- Backend CI: PostgreSQL 16 migration and demo seed succeeded; 4 API tests passed. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316759)
+- Frontend CI: npm install, TypeScript check, and Next.js production build succeeded; npm audit reported zero vulnerabilities. [Run](https://github.com/faizansaiyed123/AI-Native-Full-Stack-Developer/actions/runs/46043316857)
 
 ## Project notes
 
