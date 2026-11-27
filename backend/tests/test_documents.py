@@ -157,3 +157,65 @@ def test_document_routes_require_a_known_demo_user(api_client: TestClient) -> No
         headers={"X-User-Id": "not-a-seeded-user"},
     )
     assert unknown_user.status_code == 401
+
+
+def test_only_owner_can_manage_shares_and_revoke_access(api_client: TestClient) -> None:
+    owner_headers = {"X-User-Id": OWNER_ID}
+    editor_headers = {"X-User-Id": EDITOR_ID}
+    viewer_headers = {"X-User-Id": VIEWER_ID}
+
+    created = api_client.post(
+        "/api/v1/documents",
+        headers=owner_headers,
+        json={"title": "Access control notes"},
+    )
+    assert created.status_code == 201
+    document_id = created.json()["id"]
+
+    for shared_user_id, permission in (
+        (EDITOR_ID, "editor"),
+        (VIEWER_ID, "viewer"),
+    ):
+        response = api_client.post(
+            f"/api/v1/documents/{document_id}/shares",
+            headers=owner_headers,
+            json={"user_id": shared_user_id, "permission": permission},
+        )
+        assert response.status_code == 201
+
+    editor_cannot_list_shares = api_client.get(
+        f"/api/v1/documents/{document_id}/shares",
+        headers=editor_headers,
+    )
+    assert editor_cannot_list_shares.status_code == 403
+
+    editor_cannot_grant_access = api_client.post(
+        f"/api/v1/documents/{document_id}/shares",
+        headers=editor_headers,
+        json={"user_id": UNSHARED_ID, "permission": "viewer"},
+    )
+    assert editor_cannot_grant_access.status_code == 403
+
+    viewer_cannot_delete = api_client.delete(
+        f"/api/v1/documents/{document_id}",
+        headers=viewer_headers,
+    )
+    assert viewer_cannot_delete.status_code == 403
+
+    revoked = api_client.delete(
+        f"/api/v1/documents/{document_id}/shares/{VIEWER_ID}",
+        headers=owner_headers,
+    )
+    assert revoked.status_code == 204
+
+    revoked_user_loses_access = api_client.get(
+        f"/api/v1/documents/{document_id}",
+        headers=viewer_headers,
+    )
+    assert revoked_user_loses_access.status_code == 404
+
+    deleted = api_client.delete(
+        f"/api/v1/documents/{document_id}",
+        headers=owner_headers,
+    )
+    assert deleted.status_code == 204
